@@ -324,6 +324,197 @@
       "s": "博客"
     }
   ],
+  "english": [
+    {
+      "t": "Illustrating",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-Illustrating.html",
+      "d": "2026-11-22",
+      "s": "英语"
+    },
+    {
+      "t": "Active voice vs. passive voice",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-ActiveVoice.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Audience",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Audience.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Clear sentences",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-ClearSentences.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Documents",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Documents.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Technical Writing One introduction",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Introduction.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Lists and table",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-ListNTables.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Paragraphs",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Paragraphs.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Punctuation(Optional)",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Punctuation.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Short sentences",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-ShortSentences.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Summary",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Summary.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Words",
+      "u": "https://english.lambert.wang/TechnicalWriting/One-Words.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Introduction",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-Introduction.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Organizing large documents",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-OrganizeLargeDoc.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Creating sample code",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-Sample-code.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Self-editing",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-Self-editing.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Summary",
+      "u": "https://english.lambert.wang/TechnicalWriting/Two-Summary.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 10. How to talk about actions",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter10.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 11. How to insult your enemies",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter11.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 12. How to flatter your friends",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter12.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 14. How to talk about common phenomena and occurrences",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter14.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 15. How to talk about what goes on",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter15.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 16. How to talk about a variety of personal characteristics",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter16.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 3. How to talk about personality types",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter3.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 4. How to talk about doctors",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter4.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 5. How to talk about various practitioners",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter5.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 6. How to talk about science and scientists",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter6.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 7. How to talk about liars and lying",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter7.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    },
+    {
+      "t": "Chapter 9. How to talk about actions",
+      "u": "https://english.lambert.wang/WordPowerMadeEasy/Chapter9.html",
+      "d": "2025-07-20",
+      "s": "英语"
+    }
+  ],
+  "chars": {
+    "https://reader.lambert.wang/2025/ChipWar.html": 738,
+    "https://reader.lambert.wang/2025/Flow.html": 582,
+    "https://reader.lambert.wang/2025/GMMonster.html": 839,
+    "https://reader.lambert.wang/2025/HigherThanMountains.html": 1057,
+    "https://reader.lambert.wang/2025/Huozhe.html": 597,
+    "https://reader.lambert.wang/2025/PresentationSkills.html": 1063,
+    "https://reader.lambert.wang/2025/Renzhijuexing.html": 3791,
+    "https://reader.lambert.wang/2025/ShengSiPiLao.html": 0,
+    "https://reader.lambert.wang/2025/SmartChoices.html": 2175,
+    "https://reader.lambert.wang/2025/ThinkBigger.html": 3647,
+    "https://reader.lambert.wang/2025/WhyThereIsLib.html": 2873,
+    "https://reader.lambert.wang/2025/YJDYWJ.html": 212,
+    "https://reader.lambert.wang/2025/shinanzhitu.html": 879
+  },
   "links": [
     {
       "a": "https://blog.lambert.wang/2025/01/01/20250101-changlizhi/",
@@ -347,6 +538,36 @@
       "a": "https://blog.lambert.wang/2025/11/23/20251123-Apart/",
       "b": "https://blog.lambert.wang/2026/11/22/2026-11-22-midlife-anxiety-and-ai-anxiety/",
       "w": 0.68,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/TechnicalWriting/One-ShortSentences.html",
+      "b": "https://english.lambert.wang/TechnicalWriting/One-Summary.html",
+      "w": 1.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter11.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter14.html",
+      "w": 1.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter12.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter9.html",
+      "w": 3.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter14.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter5.html",
+      "w": 0.78,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter3.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter5.html",
+      "w": 1.0,
       "kind": "both"
     },
     {

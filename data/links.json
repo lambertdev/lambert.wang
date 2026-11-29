@@ -25,6 +25,36 @@
       "kind": "both"
     },
     {
+      "a": "https://english.lambert.wang/TechnicalWriting/One-ShortSentences.html",
+      "b": "https://english.lambert.wang/TechnicalWriting/One-Summary.html",
+      "w": 1.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter11.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter14.html",
+      "w": 1.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter12.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter9.html",
+      "w": 3.0,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter14.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter5.html",
+      "w": 0.78,
+      "kind": "both"
+    },
+    {
+      "a": "https://english.lambert.wang/WordPowerMadeEasy/Chapter3.html",
+      "b": "https://english.lambert.wang/WordPowerMadeEasy/Chapter5.html",
+      "w": 1.0,
+      "kind": "both"
+    },
+    {
       "a": "https://reader.lambert.wang/2025/ChipWar.html",
       "b": "https://reader.lambert.wang/2025/Flow.html",
       "w": 1,

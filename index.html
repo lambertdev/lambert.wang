@@ -66,13 +66,14 @@
           <button class="chip" type="button" data-channel="" aria-pressed="true">全部</button>
           <button class="chip" type="button" data-channel="博客" aria-pressed="false"><span class="dot dot-blog"></span>博客 <span data-count="博客"></span></button>
           <button class="chip" type="button" data-channel="读书笔记" aria-pressed="false"><span class="dot dot-read"></span>读书 <span data-count="读书笔记"></span></button>
+          <button class="chip" type="button" data-channel="英语" aria-pressed="false"><span class="dot dot-eng"></span>英语 <span data-count="英语"></span></button>
           <button class="chip" type="button" data-edge="relation" aria-pressed="true">连线 关系</button>
           <button class="chip" type="button" data-edge="time" aria-pressed="false">连线 时间</button>
           <button class="chip chip-motion" type="button" id="motion-toggle" aria-pressed="true">漂移 开</button>
         </div>
       </div>
       <div class="starmap-wrap" id="starmap-wrap">
-        <canvas id="starmap" aria-label="公开文章星图：博客与读书笔记两个星座"></canvas>
+        <canvas id="starmap" aria-label="公开文章星图：博客、读书笔记、英语三个星座"></canvas>
         <div class="starmap-tip" id="starmap-tip" role="status">
           <div class="tip-title"></div>
           <div class="tip-meta"></div>
@@ -85,8 +86,8 @@
       <ul class="channels">
         <li><a href="https://blog.lambert.wang/"><span><strong>博客</strong> <span>blog.lambert.wang · 生活随笔与思考</span></span><span class="count" data-count="博客"></span></a></li>
         <li><a href="https://reader.lambert.wang/"><span><strong>读书笔记</strong> <span>reader.lambert.wang</span></span><span class="count" data-count="读书笔记"></span></a></li>
-        <li><a href="https://english.lambert.wang/"><span><strong>英语学习</strong> <span>english.lambert.wang</span></span></a></li>
-        <li class="disabled" aria-disabled="true"><span><strong>知识库</strong> <span>notes.lambert.wang · 建设中</span></span></li>
+        <li><a href="https://english.lambert.wang/"><span><strong>英语学习</strong> <span>english.lambert.wang</span></span><span class="count" data-count="英语"></span></a></li>
+        <li class="soon"><span><strong>知识库</strong> <span class="tease"><span class="lamp" aria-hidden="true"></span>notes.lambert.wang · 灯已点亮，尚未开门</span></span></li>
       </ul>
     </section>
 
@@ -119,6 +120,20 @@
         <li><a class="draw-link" rel="noopener"><span class="title"></span><time></time></a></li>
       </ul>
       <p class="widget-fallback">全部文章：<a href="https://blog.lambert.wang/">博客</a> · <a href="https://reader.lambert.wang/">读书笔记</a></p>
+    </section>
+
+    <section class="card shelf-card" id="shelf-card" hidden>
+      <div class="card-head">
+        <h2>书架</h2>
+        <span class="count shelf-count" data-count="读书笔记" data-unit="册"></span>
+      </div>
+      <div class="shelf-wrap" id="shelf-wrap">
+        <div class="shelf" id="shelf"></div>
+        <div class="shelf-tip" id="shelf-tip" role="status">
+          <div class="tip-title"></div>
+          <div class="tip-meta"></div>
+        </div>
+      </div>
     </section>
 
   </main>

@@ -1,4 +1,4 @@
-/* homepage — 主题切换、「今日一句」、「抽一篇我写的」与「我的星图」(A26).
+/* homepage — 主题切换、「今日一句」、「抽一篇我写的」、「我的星图」与「书架」(A26).
  *
  * Widgets read the derived pool site/portal/data/home.json, which
  * scripts/content/build-portal.sh builds from topics/** front matter filtered
@@ -6,8 +6,12 @@
  * same public layer (scripts/content/portal-links.py). Nothing here can reach
  * private/: the pool is the only input, generated from published content.
  *
- * Zero dependencies (A7). No JS or a failed fetch leaves the star map and
- * quote cards hidden, the draw fallback links intact, and the static
+ * Two calibers, owner's call: the star map draws blog+reader+english (three
+ * constellations) while the draw pool stays blog+reader. The shelf scales
+ * reader spines by pool.chars (body character counts).
+ *
+ * Zero dependencies (A7). No JS or a failed fetch leaves the star map, quote
+ * and shelf cards hidden, the draw fallback links intact, and the static
  * featured list (generator-owned) fully readable. */
 (function () {
   "use strict";
@@ -21,6 +25,7 @@
     themeLabel.textContent = t === "dark" ? "白昼" : "夜航";
     themeBtn.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
     if (window.__starmapRefreshPalette) { window.__starmapRefreshPalette(); }
+    if (window.__shelfRefresh) { window.__shelfRefresh(); }
   }
   applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
   themeBtn.addEventListener("click", function () {
@@ -49,10 +54,12 @@
 
   function renderCounts(pool) {
     var counts = {};
-    pool.posts.forEach(function (p) { counts[p.s] = (counts[p.s] || 0) + 1; });
+    (pool.posts || []).concat(pool.english || []).forEach(function (p) {
+      counts[p.s] = (counts[p.s] || 0) + 1;
+    });
     document.querySelectorAll("[data-count]").forEach(function (el) {
       var c = counts[el.getAttribute("data-count")];
-      el.textContent = c ? c + " 篇" : "";
+      el.textContent = c ? c + " " + (el.getAttribute("data-unit") || "篇") : "";
     });
     return counts;
   }
@@ -99,7 +106,7 @@
     if (fb) { fb.remove(); }
   }
 
-  /* ── 星图：两个星座 + 关系/时间双层连线 ─────────────────── */
+  /* ── 星图：三个星座 + 关系/时间双层连线 ─────────────────── */
   function renderStarmap(pool, counts) {
     var canvas = document.getElementById("starmap");
     var wrap = document.getElementById("starmap-wrap");
@@ -109,17 +116,20 @@
     if (!ctx || !pool.posts.length) { return; }   // 无 canvas：卡片保持隐藏
     mapCard.hidden = false;
 
-    var CHANNELS = ["博客", "读书笔记"];
+    var CHANNELS = ["博客", "读书笔记", "英语"];
+    var sky = pool.posts.concat(pool.english || []);
     var palette = {};
     function refreshPalette() {
       var cs = getComputedStyle(root);
       palette = {
         blog: cs.getPropertyValue("--star-blog").trim(),
         read: cs.getPropertyValue("--star-read").trim(),
+        eng: cs.getPropertyValue("--star-eng").trim(),
         dust: cs.getPropertyValue("--dust").trim(),
         muted: cs.getPropertyValue("--muted").trim(),
         glowBlog: cs.getPropertyValue("--glow-blog").trim(),
         glowRead: cs.getPropertyValue("--glow-read").trim(),
+        glowEng: cs.getPropertyValue("--glow-eng").trim(),
         card: cs.getPropertyValue("--card").trim(),
         dark: root.getAttribute("data-theme") === "dark"
       };
@@ -127,8 +137,12 @@
     refreshPalette();
     window.__starmapRefreshPalette = refreshPalette;
 
-    function channelColor(ch) { return ch === "博客" ? palette.blog : palette.read; }
-    function channelGlow(ch) { return ch === "博客" ? palette.glowBlog : palette.glowRead; }
+    function channelColor(ch) {
+      return ch === "博客" ? palette.blog : (ch === "读书笔记" ? palette.read : palette.eng);
+    }
+    function channelGlow(ch) {
+      return ch === "博客" ? palette.glowBlog : (ch === "读书笔记" ? palette.glowRead : palette.glowEng);
+    }
 
     // 确定性布局：同一份池子在任何机器上摆出同一片星空
     function seeded(seed) {
@@ -153,19 +167,21 @@
 
       var narrow = W < 520;
       var centers = {
-        "博客":     { x: W * (narrow ? 0.36 : 0.33), y: H * (narrow ? 0.36 : 0.45),
-                      rx: Math.min(W * (narrow ? 0.30 : 0.19), 165), ry: Math.min(H * (narrow ? 0.24 : 0.30), 110) },
-        "读书笔记": { x: W * (narrow ? 0.68 : 0.75), y: H * (narrow ? 0.70 : 0.55),
-                      rx: Math.min(W * (narrow ? 0.24 : 0.13), 105), ry: Math.min(H * (narrow ? 0.20 : 0.24), 90) }
+        "博客":     { x: W * (narrow ? 0.30 : 0.28), y: H * (narrow ? 0.36 : 0.42),
+                      rx: Math.min(W * (narrow ? 0.24 : 0.17), 150), ry: Math.min(H * (narrow ? 0.20 : 0.28), 100) },
+        "读书笔记": { x: W * (narrow ? 0.74 : 0.72), y: H * (narrow ? 0.24 : 0.28),
+                      rx: Math.min(W * (narrow ? 0.17 : 0.12), 95), ry: Math.min(H * (narrow ? 0.14 : 0.20), 72) },
+        "英语":     { x: W * (narrow ? 0.62 : 0.70), y: H * (narrow ? 0.74 : 0.72),
+                      rx: Math.min(W * (narrow ? 0.26 : 0.16), 140), ry: Math.min(H * (narrow ? 0.16 : 0.20), 72) }
       };
       CHANNELS.forEach(function (ch) { centers[ch].gr = centers[ch].rx * 1.2; });
       clusters = centers;
       stars = [];
       CHANNELS.forEach(function (ch, ci) {
-        var posts = pool.posts.filter(function (p) { return p.s === ch; })
-          .slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+        var posts = sky.filter(function (p) { return p.s === ch; })
+          .slice().sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : (a.u < b.u ? -1 : 1)); });
         var c = centers[ch];
-        var rnd = seeded(ch === "博客" ? 20240511 : 20250720);
+        var rnd = seeded(ch === "博客" ? 20240511 : (ch === "读书笔记" ? 20250720 : 20250721));
         var phase = ci * 1.9;
         posts.forEach(function (p, i) {
           var n = posts.length;
@@ -490,7 +506,10 @@
         var dim = focusChannel && focusChannel !== ch;
         ctx.globalAlpha = dim ? 0.25 : 0.75;
         ctx.fillStyle = palette.muted;
-        ctx.fillText(ch + " · " + (counts[ch] || 0) + " 篇", c.x, Math.min(H - 10, c.y + c.ry + 26));
+        /* 窄屏博客簇名移到簇上方，避免与英语簇顶相撞 */
+        var ly = (W < 520 && ch === "博客") ? Math.max(12, c.y - c.ry - 12)
+                                            : Math.min(H - 10, c.y + c.ry + 26);
+        ctx.fillText(ch + " · " + (counts[ch] || 0) + " 篇", c.x, ly);
       });
       ctx.globalAlpha = 1;
 
@@ -539,6 +558,57 @@
     }
   }
 
+  /* ── 书架：reader 笔记的竖书脊，高度随字数 ─────────────── */
+  function renderShelf(pool) {
+    var card = document.getElementById("shelf-card");
+    var shelf = document.getElementById("shelf");
+    var wrap = document.getElementById("shelf-wrap");
+    var tip = document.getElementById("shelf-tip");
+    var chars = pool.chars || {};
+    var books = (pool.posts || []).filter(function (p) { return p.s === "读书笔记"; })
+      .slice().sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : (a.u < b.u ? -1 : 1)); });
+    if (!books.length) { return; }
+    card.hidden = false;
+
+    var LIGHT = ["#8a7f6a", "#7d7460", "#968b76", "#6f6754", "#a2977f"];
+    var DARK = ["#d6c6a4", "#c9b995", "#e0d2b4", "#bfae8a", "#e8dcc2"];
+    function paint() {
+      var cols = root.getAttribute("data-theme") === "dark" ? DARK : LIGHT;
+      shelf.querySelectorAll(".spine").forEach(function (b, i) {
+        b.style.background = cols[i % cols.length];
+      });
+    }
+    books.forEach(function (b) {
+      var n = chars[b.u] || 0;
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "spine";
+      /* 0 字的笔记也给一根最低的书脊，不至于从架上消失 */
+      el.style.height = Math.round(Math.min(230, 96 + Math.sqrt(n) * 3.2)) + "px";
+      el.textContent = b.t;
+      el.setAttribute("aria-label", b.t + "，" + b.d + "，" + n + " 字");
+      function show() {
+        tip.querySelector(".tip-title").textContent = b.t;
+        tip.querySelector(".tip-meta").textContent = b.d + " · " + n + " 字";
+        tip.classList.add("show");
+        var wr = wrap.getBoundingClientRect(), br = el.getBoundingClientRect();
+        var tx = br.left - wr.left + br.width / 2 - tip.offsetWidth / 2;
+        tx = Math.max(4, Math.min(tx, wr.width - tip.offsetWidth - 4));
+        tip.style.left = tx + "px";
+        tip.style.top = Math.max(0, br.top - wr.top - tip.offsetHeight - 8) + "px";
+      }
+      function hide() { tip.classList.remove("show"); }
+      el.addEventListener("mouseenter", show);
+      el.addEventListener("focus", show);
+      el.addEventListener("mouseleave", hide);
+      el.addEventListener("blur", hide);
+      el.addEventListener("click", function () { window.open(b.u, "_blank", "noopener"); });
+      shelf.appendChild(el);
+    });
+    paint();
+    window.__shelfRefresh = paint;
+  }
+
   fetch("data/home.json")
     .then(function (r) {
       if (!r.ok) { throw new Error("home.json HTTP " + r.status); }
@@ -549,6 +619,7 @@
       renderQuote(pool);
       renderDraw(pool);
       renderStarmap(pool, counts);
+      renderShelf(pool);
     })
     .catch(function (err) { console.warn("homepage widgets disabled:", err.message); });
 }());
