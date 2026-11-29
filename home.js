@@ -16,6 +16,10 @@
 (function () {
   "use strict";
 
+  /* 资产版本号由 build-portal.sh 替换 @ASSET@（内容哈希）注入 head 全局与
+     script/link 的 ?v=，池子请求带上同一个号，CDN 边缘缓存随部署失效 */
+  var assetV = /^[0-9a-f]{12}$/.test(window.__PORTAL_ASSET || "") ? window.__PORTAL_ASSET : "";
+
   /* ── 主题（首帧已由 index.html 的内联脚本定好） ─────────── */
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
@@ -609,7 +613,7 @@
     window.__shelfRefresh = paint;
   }
 
-  fetch("data/home.json")
+  fetch("data/home.json" + (assetV ? "?v=" + assetV : ""))
     .then(function (r) {
       if (!r.ok) { throw new Error("home.json HTTP " + r.status); }
       return r.json();
